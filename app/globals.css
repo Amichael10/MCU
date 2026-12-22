@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-ui-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ui-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-display-face), Georgia, serif;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Editorial warm paper & charcoal ink palette (inspired by adenekan.me) */
+  --paper: #ffffff;
+  --ink: #141414;
+  --ink-soft: #3f3e3b;
+  --body: #6f6e69;
+  --stone: #8a8984;
+  --line: #e6e6e6;
+  --dash: #d4d4d4;
+  --note: #f3efe6;
+
+  --background: #ffffff;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #f7f7f7;
+  --secondary-foreground: #141414;
+  --muted: #f7f7f7;
+  --muted-foreground: #6f6e69;
+  --accent: #f3efe6;
+  --accent-foreground: #141414;
+  --destructive: #cb3837;
+  --destructive-foreground: #ffffff;
+  --border: #e6e6e6;
+  --input: #e6e6e6;
+  --ring: rgba(20, 20, 20, 0.2);
+
+  --canvas-bg: #ffffff;
+  --canvas-tray: #f7f7f7;
+  --canvas-edge: #d4d4d4;
+  --canvas-edge-accent: #c4b5a0;
+
+  /* Restrained archival accent colors */
+  --node-character: #1d64d8;
+  --node-film: #b45309;
+  --node-show: #be123c;
+  --node-event: #cb3837;
+  --node-artifact: #6d28d9;
+  --node-team: #047857;
+  --node-location: #4338ca;
+
+  /* Crafted motion tokens */
+  --t-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-dur-fast: 180ms;
+  --t-dur-base: 320ms;
+  --t-dur-modal: 620ms;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d4 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #d4d4d4;
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #a3a3a3;
+  }
+  body {
+    @apply bg-background text-foreground font-sans selection:bg-[#f3efe6] selection:text-[#141414];
+  }
+}
+
+@keyframes mcu-energy-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.mcu-edge-animated {
+  animation: mcu-energy-flow 1.2s linear infinite;
+}
+
+@keyframes t-blur-enter {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.t-blur-enter {
+  animation: t-blur-enter 480ms var(--t-ease-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcu-edge-animated,
+  .t-blur-enter {
+    animation: none !important;
+  }
+}

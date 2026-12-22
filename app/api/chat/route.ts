@@ -115,7 +115,7 @@ export async function POST(req: Request) {
   }
 
   const googleProvider = createGoogleGenerativeAI({ apiKey });
-  const modelName = process.env.CHAT_MODEL || "gemini-2.5-flash";
+  const modelName = process.env.CHAT_MODEL || "gemini-3.5-flash-lite";
 
   const systemPrompt = buildSystemPrompt({
     context,

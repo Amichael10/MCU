@@ -267,19 +267,19 @@ export function NodeDetailSheet({
               scale: 0.95,
               y: 16,
               filter: "blur(12px)",
-              width: "min(920px, calc(100vw - 2rem))",
-              height: "min(68vh, 620px)",
+              width: "min(920px, calc(100vw - 1.5rem))",
+              height: "min(72dvh, 620px)",
               borderRadius: 24,
             }}
             animate={{
               opacity: 1,
               scale: 1,
-              y: isFullscreen ? 0 : -56,
+              y: isFullscreen ? 0 : -48,
               filter: "blur(0px)",
               width: isFullscreen
                 ? "100vw"
-                : "min(920px, calc(100vw - 2rem))",
-              height: isFullscreen ? "100vh" : "min(68vh, 620px)",
+                : "min(920px, calc(100vw - 1.5rem))",
+              height: isFullscreen ? "100dvh" : "min(72dvh, 620px)",
               borderRadius: isFullscreen ? 0 : 24,
             }}
             exit={{
@@ -348,8 +348,8 @@ export function NodeDetailSheet({
                     className={cn(
                       "relative shrink-0 overflow-hidden bg-[#f7f7f7] transition-[width] duration-400 md:border-r md:border-[#e6e6e6]",
                       isFullscreen
-                        ? "h-64 w-full md:h-full md:w-[380px] lg:w-[430px]"
-                        : "h-56 w-full md:h-full md:w-[290px]"
+                        ? "h-52 w-full sm:h-64 md:h-full md:w-[380px] lg:w-[430px]"
+                        : "h-40 w-full sm:h-52 md:h-full md:w-[290px]"
                     )}
                   >
                     <motion.img
@@ -379,11 +379,11 @@ export function NodeDetailSheet({
                 <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
                   <div
                     className={cn(
-                      "shrink-0 border-b border-[#e6e6e6] pb-4 pt-6",
-                      isFullscreen ? "px-8 sm:px-12" : "px-6"
+                      "shrink-0 border-b border-[#e6e6e6] pb-3 pt-4 sm:pb-4 sm:pt-6",
+                      isFullscreen ? "px-5 sm:px-10" : "px-4 sm:px-6"
                     )}
                   >
-                    <div className="flex flex-wrap items-center gap-1.5 pr-36">
+                    <div className="flex flex-wrap items-center gap-1.5 pr-28 sm:pr-36">
                       <Badge
                         variant="outline"
                         className="rounded-full border-[#e6e6e6] font-mono text-[10px] uppercase tracking-wider text-[#6f6e69]"
@@ -408,10 +408,10 @@ export function NodeDetailSheet({
 
                     <h2
                       className={cn(
-                        "mt-2 font-display font-normal leading-tight tracking-tight text-[#141414]",
+                        "mt-1.5 font-display font-normal leading-tight tracking-tight text-[#09090B] sm:mt-2",
                         isFullscreen
-                          ? "text-4xl sm:text-5xl"
-                          : "text-3xl sm:text-4xl"
+                          ? "text-2xl sm:text-4xl lg:text-5xl"
+                          : "text-xl sm:text-3xl lg:text-4xl"
                       )}
                     >
                       {node.label}
@@ -690,7 +690,7 @@ export function NodeDetailSheet({
                   ease: SILK_EASE,
                 }}
                 onClick={(e) => e.stopPropagation()}
-                className="fixed bottom-4 left-1/2 z-50 w-[min(920px,calc(100vw-2rem))] -translate-x-1/2"
+                className="fixed bottom-2.5 left-1/2 z-50 w-[min(920px,calc(100vw-1.5rem))] -translate-x-1/2 sm:bottom-4"
               >
                 <div
                   ref={stripRef}
@@ -700,7 +700,7 @@ export function NodeDetailSheet({
                     }
                   }}
                   aria-label="Browse posters"
-                  className="flex items-start gap-2.5 overflow-x-auto rounded-2xl border border-[#e6e6e6] bg-white/92 px-3 py-2.5 shadow-lg backdrop-blur-xl"
+                  className="flex items-start gap-2 overflow-x-auto rounded-2xl border border-[#e6e6e6] bg-white/94 px-2.5 py-2 shadow-lg backdrop-blur-xl sm:gap-2.5 sm:px-3 sm:py-2.5"
                 >
                   {outlineNodes.map((item) => {
                     const active = item.id === node.id;
@@ -711,9 +711,9 @@ export function NodeDetailSheet({
                         type="button"
                         onClick={() => navigateTo(item.id)}
                         className={cn(
-                          "group flex w-[64px] shrink-0 flex-col items-center rounded-xl p-1 text-center transition-all duration-200",
+                          "group flex w-[50px] shrink-0 flex-col items-center rounded-xl p-1 text-center transition-all duration-200 sm:w-[64px]",
                           active
-                            ? "bg-[#f3efe6] ring-1 ring-[#141414]"
+                            ? "bg-[#f3efe6] ring-1 ring-[#09090B]"
                             : "hover:bg-[#f7f7f7]"
                         )}
                       >

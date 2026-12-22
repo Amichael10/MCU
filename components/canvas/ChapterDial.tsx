@@ -98,7 +98,7 @@ export function ChapterDial({
   return (
     <div
       aria-label="MCU chapter dial scrubber"
-      className="pointer-events-auto fixed bottom-10 left-1/2 z-30 flex w-[min(460px,calc(100vw-2rem))] -translate-x-1/2 flex-col items-center rounded-2xl border border-[#e6e6e6] bg-white/92 px-3.5 pb-3 pt-2.5 shadow-[0_12px_32px_-12px_rgba(20,20,20,0.14)] backdrop-blur-xl"
+      className="pointer-events-auto fixed inset-x-3 bottom-8 z-30 flex flex-col items-center rounded-2xl border border-[#e6e6e6] bg-white/94 px-3 pb-2.5 pt-2 shadow-[0_12px_32px_-12px_rgba(20,20,20,0.14)] backdrop-blur-xl md:inset-x-auto md:bottom-10 md:left-1/2 md:w-[440px] md:-translate-x-1/2 md:px-3.5 md:pb-3 md:pt-2.5"
     >
       {/* Top Readout Bar */}
       <div className="mb-2 flex w-full items-center justify-between gap-2">

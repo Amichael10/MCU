@@ -13,7 +13,7 @@ export function MinimapWrapper({ zoom }: MinimapWrapperProps) {
   const zoomPercent = Math.round(zoom * 100);
 
   return (
-    <div className="pointer-events-auto absolute bottom-11 right-4 z-20 flex items-center gap-2">
+    <div className="pointer-events-auto absolute bottom-11 right-4 z-20 hidden items-center gap-2 md:flex">
       <div className="flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/85 p-1 shadow-md backdrop-blur-xl">
         <GlassButton
           size="sm"

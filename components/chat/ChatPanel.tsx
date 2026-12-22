@@ -129,7 +129,13 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
   };
 
   return (
-    <div className="pointer-events-none fixed bottom-10 left-4 z-30 flex w-[min(380px,calc(100vw-2rem))] flex-col items-start">
+    <div
+      className={
+        chatOpen
+          ? "pointer-events-none fixed inset-x-2 bottom-2 z-40 flex flex-col items-end md:inset-x-auto md:bottom-10 md:left-4 md:z-30 md:w-[380px] md:items-start"
+          : "pointer-events-none fixed bottom-[118px] right-3 z-30 flex flex-col items-end md:bottom-10 md:left-4 md:right-auto md:w-[380px] md:items-start"
+      }
+    >
       <AnimatePresence>
         {chatOpen && (
           <motion.div
@@ -137,12 +143,12 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 10, scale: 0.97, filter: "blur(6px)" }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto mb-2.5 w-full"
+            className="pointer-events-auto mb-2 w-full md:mb-2.5"
           >
             <GlassCard
-              tint={0.9}
+              tint={0.94}
               blur={6}
-              className="flex h-[420px] w-full flex-col overflow-hidden rounded-2xl border border-[#e6e6e6] p-0 shadow-2xl"
+              className="flex h-[min(70dvh,460px)] w-full flex-col overflow-hidden rounded-2xl border border-[#e6e6e6] p-0 shadow-2xl md:h-[420px]"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-[#e6e6e6] px-4 py-2.5">
@@ -230,7 +236,7 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder="Ask about characters, paths, stones…"
                   aria-label="Ask MCU Guide"
-                  className="h-8 border-[#e6e6e6] bg-white text-xs text-[#141414] placeholder:text-[#8a8984]"
+                  className="h-9 border-[#e6e6e6] bg-white text-[16px] text-[#09090B] placeholder:text-[#9699A1] md:h-8 md:text-xs"
                   disabled={isLoading}
                 />
                 <GlassButton
@@ -250,15 +256,16 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
         )}
       </AnimatePresence>
 
-      {/* Compact Bottom-Left AI Guide Trigger Pill (keeps bottom-center clear for the Chapter Dial!) */}
+      {/* Compact AI Guide Trigger Pill (sits above Chapter Dial on mobile, bottom-left on desktop) */}
       <button
         type="button"
         onClick={() => setChatOpen(!chatOpen)}
         aria-label={chatOpen ? "Close MCU Guide" : "Open MCU Guide"}
-        className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-[#e6e6e6] bg-white/92 px-4 text-xs font-medium text-[#141414] shadow-[0_8px_24px_-10px_rgba(20,20,20,0.16)] backdrop-blur-xl transition-all hover:border-[#cfcfcf] hover:bg-white active:scale-95"
+        className="pointer-events-auto inline-flex h-9 items-center gap-2 rounded-full border border-[#e6e6e6] bg-white/94 px-3.5 text-xs font-medium text-[#09090B] shadow-[0_8px_24px_-10px_rgba(20,20,20,0.18)] backdrop-blur-xl transition-all hover:border-[#cfcfcf] hover:bg-white active:scale-95 md:h-10 md:px-4"
       >
-        <Sparkles className="h-3.5 w-3.5 text-[#1d84f5]" />
-        <span>Ask MCU Guide</span>
+        <Sparkles className="h-3.5 w-3.5 text-[#E50920]" />
+        <span className="md:hidden">{chatOpen ? "Close" : "Ask AI"}</span>
+        <span className="hidden md:inline">Ask MCU Guide</span>
       </button>
     </div>
   );

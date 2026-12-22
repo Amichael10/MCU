@@ -114,7 +114,7 @@ export function ChatMessage({ message, nodeMap }: ChatMessageProps) {
     >
       {/* AffectUI Tool Call Cards showing how the bot drove the canvas */}
       {!isUser && toolParts.length > 0 && (
-        <div className="w-full space-y-1.5">
+        <div className="w-full min-w-0 space-y-1.5 overflow-hidden">
           {toolParts.map((tp) => {
             const out = tp.output as { reason?: string } | undefined;
             const status =
@@ -141,10 +141,10 @@ export function ChatMessage({ message, nodeMap }: ChatMessageProps) {
       {displayMarkdown && (
         <div
           className={cn(
-            "max-w-[94%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed",
+            "min-w-0 max-w-full overflow-hidden rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed",
             isUser
-              ? "bg-slate-900 text-white"
-              : "border border-black/[0.08] bg-slate-50 text-slate-800"
+              ? "bg-[#09090B] text-white"
+              : "w-full border border-[#e6e6e6] bg-[#fafafa] text-[#191A1E]"
           )}
         >
           <div className="max-w-none break-words [&>p]:my-1.5 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 [&>ul]:my-1.5 [&>ul]:list-disc [&>ul]:pl-4">

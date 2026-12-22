@@ -3,15 +3,13 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { AnimatePresence, motion } from "framer-motion";
-import { SendHorizontal, Sparkles, Trash2, X } from "lucide-react";
+import { ChevronDown, SendHorizontal, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { GraphNode } from "@/lib/graph/types";
 import { useCanvasStore } from "@/lib/store/canvas-store";
 import { useSpoilerStore } from "@/lib/store/spoiler-store";
-import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { ThinkingLoader } from "@/components/ui/thinking-loader";
 import { ChatMessage } from "./ChatMessage";
 import { StarterQuestions } from "./StarterQuestions";
@@ -120,6 +118,15 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
     scrollBottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, status, chatOpen]);
 
+  useEffect(() => {
+    if (!chatOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setChatOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [chatOpen, setChatOpen]);
+
   const handleSubmit = (text?: string) => {
     const trimmed = (text ?? inputValue).trim();
     if (!trimmed || isLoading) return;
@@ -132,8 +139,8 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
     <div
       className={
         chatOpen
-          ? "pointer-events-none fixed inset-x-2 bottom-2 z-40 flex flex-col items-end md:inset-x-auto md:bottom-10 md:left-4 md:z-30 md:w-[380px] md:items-start"
-          : "pointer-events-none fixed bottom-[118px] right-3 z-30 flex flex-col items-end md:bottom-10 md:left-4 md:right-auto md:w-[380px] md:items-start"
+          ? "pointer-events-none fixed inset-x-2 bottom-2 z-40 flex flex-col items-end md:inset-x-auto md:bottom-10 md:left-4 md:z-30 md:w-[360px] md:items-start"
+          : "pointer-events-none fixed bottom-[118px] right-3 z-30 flex flex-col items-end md:bottom-10 md:left-4 md:right-auto md:w-[360px] md:items-start"
       }
     >
       <AnimatePresence>
@@ -142,35 +149,32 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
             initial={{ opacity: 0, y: 14, scale: 0.97, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 10, scale: 0.97, filter: "blur(6px)" }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-auto mb-2 w-full md:mb-2.5"
           >
-            <GlassCard
-              tint={0.94}
-              blur={6}
-              className="flex h-[min(70dvh,460px)] w-full flex-col overflow-hidden rounded-2xl border border-[#e6e6e6] p-0 shadow-2xl md:h-[420px]"
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between border-b border-[#e6e6e6] px-4 py-2.5">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-[#141414]" />
-                  <span className="text-xs font-semibold text-[#141414]">
+            <div className="flex h-[min(68dvh,440px)] w-full flex-col overflow-hidden rounded-2xl border border-[#e6e6e6] bg-white/95 shadow-[0_20px_60px_-18px_rgba(9,9,11,0.22)] backdrop-blur-2xl md:h-[420px]">
+              {/* Always-visible Sticky Header */}
+              <div className="flex shrink-0 items-center justify-between border-b border-[#e6e6e6] bg-white/95 px-3.5 py-2.5">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#E50920]" />
+                  <span className="truncate text-xs font-semibold text-[#09090B]">
                     MCU Guide
                   </span>
-                  <span className="font-mono text-[10px] text-[#8a8984]">
+                  <span className="shrink-0 font-mono text-[10px] text-[#9699A1]">
                     · Gemini
                   </span>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex shrink-0 items-center gap-1">
                   {messages.length > 0 && (
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-7 w-7 rounded-full text-[#6f6e69] hover:bg-[#f7f7f7] hover:text-[#141414]"
+                      className="h-7 w-7 rounded-full text-[#6f6e69] hover:bg-[#f5f5f5] hover:text-[#09090B]"
                       onClick={() => {
                         setMessages([]);
                         clearHighlight();
                       }}
+                      title="Clear chat"
                       aria-label="Clear chat history"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -178,19 +182,21 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
                   )}
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 rounded-full text-[#6f6e69] hover:bg-[#f7f7f7] hover:text-[#141414]"
+                    size="sm"
+                    className="h-7 gap-1 rounded-full px-2 text-[11px] font-medium text-[#6f6e69] hover:bg-[#f5f5f5] hover:text-[#09090B]"
                     onClick={() => setChatOpen(false)}
+                    title="Minimize chat (Esc)"
                     aria-label="Minimize chat"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <ChevronDown className="h-3.5 w-3.5" />
+                    <span>Minimize</span>
                   </Button>
                 </div>
               </div>
 
-              {/* Messages */}
-              <ScrollArea className="flex-1 px-3.5 py-3">
-                <div className="space-y-3.5">
+              {/* Scrollable Messages — min-h-0 + overflow-x-hidden prevents header collapse & text clipping */}
+              <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-3">
+                <div className="min-w-0 space-y-3.5 break-words">
                   {messages.length === 0 ? (
                     <StarterQuestions onSelect={(q) => handleSubmit(q)} />
                   ) : (
@@ -221,7 +227,7 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
 
                   <div ref={scrollBottomRef} />
                 </div>
-              </ScrollArea>
+              </div>
 
               {/* Inline composer inside drawer */}
               <form
@@ -229,29 +235,26 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
                   e.preventDefault();
                   handleSubmit();
                 }}
-                className="flex items-center gap-2 border-t border-[#e6e6e6] bg-white/80 p-2.5"
+                className="flex shrink-0 items-center gap-2 border-t border-[#e6e6e6] bg-white/95 p-2.5"
               >
                 <Input
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder="Ask about characters, paths, stones…"
                   aria-label="Ask MCU Guide"
-                  className="h-9 border-[#e6e6e6] bg-white text-[16px] text-[#09090B] placeholder:text-[#9699A1] md:h-8 md:text-xs"
+                  className="h-9 min-w-0 flex-1 border-[#e6e6e6] bg-white text-[16px] text-[#09090B] placeholder:text-[#9699A1] md:h-8 md:text-xs"
                   disabled={isLoading}
                 />
-                <GlassButton
+                <button
                   type="submit"
-                  size="sm"
-                  pull={false}
-                  material="tinted"
-                  className="h-8 w-8 shrink-0 bg-[#141414] px-0 text-white"
                   disabled={isLoading || !inputValue.trim()}
                   aria-label="Send message"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#09090B] text-white transition-colors hover:bg-[#E50920] disabled:opacity-40"
                 >
                   <SendHorizontal className="h-3.5 w-3.5" />
-                </GlassButton>
+                </button>
               </form>
-            </GlassCard>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -260,12 +263,21 @@ export function ChatPanel({ nodeMap }: ChatPanelProps) {
       <button
         type="button"
         onClick={() => setChatOpen(!chatOpen)}
-        aria-label={chatOpen ? "Close MCU Guide" : "Open MCU Guide"}
+        aria-label={chatOpen ? "Minimize MCU Guide" : "Open MCU Guide"}
         className="pointer-events-auto inline-flex h-9 items-center gap-2 rounded-full border border-[#e6e6e6] bg-white/94 px-3.5 text-xs font-medium text-[#09090B] shadow-[0_8px_24px_-10px_rgba(20,20,20,0.18)] backdrop-blur-xl transition-all hover:border-[#cfcfcf] hover:bg-white active:scale-95 md:h-10 md:px-4"
       >
-        <Sparkles className="h-3.5 w-3.5 text-[#E50920]" />
-        <span className="md:hidden">{chatOpen ? "Close" : "Ask AI"}</span>
-        <span className="hidden md:inline">Ask MCU Guide</span>
+        {chatOpen ? (
+          <>
+            <X className="h-3.5 w-3.5 text-[#6f6e69]" />
+            <span>Minimize</span>
+          </>
+        ) : (
+          <>
+            <Sparkles className="h-3.5 w-3.5 text-[#E50920]" />
+            <span className="md:hidden">Ask AI</span>
+            <span className="hidden md:inline">Ask MCU Guide</span>
+          </>
+        )}
       </button>
     </div>
   );

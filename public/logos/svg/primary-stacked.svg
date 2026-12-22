@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+    <g transform="translate(600 315)">
+      <path d="M-205 145 L-40 -170 Q-27 -194 0 -194 Q27 -194 40 -170 L205 145 L111 145 L0 -55 L-111 145 Z" fill="#E50920"/>
+      <path d="M-75 145 L0 10 L75 145 L30 145 L0 90 L-30 145 Z" fill="#09090B"/>
+      <path d="M-270 105 C-125 -18 90 -165 282 -166" fill="none" stroke="#F5F5F5" stroke-width="13" stroke-linecap="round"/>
+      <path d="M278 -191 L287 -168 L310 -159 L287 -150 L278 -127 L269 -150 L246 -159 L269 -168 Z" fill="#F5F5F5"/>
+    </g><text x="600" y="660" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="700" letter-spacing="18" fill="#F5F5F5">MARVEL</text><text x="600" y="770" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="104" font-weight="700" letter-spacing="30" fill="#E50920">ATLAS</text></svg>

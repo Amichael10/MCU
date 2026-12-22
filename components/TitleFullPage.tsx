@@ -16,6 +16,7 @@ import {
   type GraphNode,
 } from "@/lib/graph/types";
 import { FormattedPlot } from "@/components/FormattedPlot";
+import { MarvelAtlasLogo } from "@/components/MarvelAtlasLogo";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -59,14 +60,17 @@ export function TitleFullPage({ node, dossier, linked }: TitleFullPageProps) {
     <div className="min-h-screen bg-white text-[#141414]">
       {/* Architectural Top Bar */}
       <header className="sticky top-0 z-30 flex h-13 items-center justify-between border-b border-[#e6e6e6] bg-white/90 px-6 backdrop-blur-md">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#6f6e69] transition-colors hover:text-[#141414]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to MCU Canvas</span>
-        </Link>
-        <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#8a8984]">
+        <div className="flex items-center gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#6f6e69] transition-colors hover:text-[#09090B]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to</span>
+            <MarvelAtlasLogo size="sm" variant="light" />
+          </Link>
+        </div>
+        <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#9699A1]">
           Phase {node.phase} · {node.inUniverseDate?.display ?? "MCU"}
         </span>
       </header>

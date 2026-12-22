@@ -7,6 +7,7 @@ import type { GraphData, ViewMode } from "@/lib/graph/types";
 import { useCanvasStore } from "@/lib/store/canvas-store";
 import { useSpoilerStore } from "@/lib/store/spoiler-store";
 import { AboutDialog } from "@/components/AboutDialog";
+import { MarvelAtlasLogo } from "@/components/MarvelAtlasLogo";
 import { CommandSearch } from "@/components/canvas/CommandSearch";
 import { GraphCanvas } from "@/components/canvas/GraphCanvas";
 import { NodeDetailSheet } from "@/components/canvas/NodeDetailSheet";
@@ -74,10 +75,10 @@ export function McuCanvasApp({ graphData }: McuCanvasAppProps) {
       <div className="relative h-screen w-screen overflow-hidden bg-white text-[#141414]">
         {/* Architectural Hairline Editorial Top Bar (inspired by adenekan.me) */}
         <header className="fixed inset-x-0 top-0 z-30 flex h-13 items-center justify-between gap-4 border-b border-[#e6e6e6] bg-white/88 px-5 backdrop-blur-md">
-          {/* Left: Clean Brand + Quiet Inline Phase Filter */}
+          {/* Left: Marvel Atlas Brand Mark + Quiet Inline Phase Filter */}
           <div className="flex items-center gap-4">
-            <h1 className="text-[14px] font-semibold tracking-tight text-[#141414]">
-              MCU Canvas
+            <h1 className="flex items-center">
+              <MarvelAtlasLogo size="sm" variant="light" />
             </h1>
 
             {viewMode !== "film" && (
@@ -97,8 +98,8 @@ export function McuCanvasApp({ graphData }: McuCanvasAppProps) {
                         className={cn(
                           "rounded-md px-2 py-1 text-[12px] transition-colors",
                           active
-                            ? "bg-[#f3efe6] font-medium text-[#141414]"
-                            : "text-[#8a8984] hover:text-[#141414]"
+                            ? "bg-[#E50920]/10 font-medium text-[#E50920]"
+                            : "text-[#8a8984] hover:text-[#09090B]"
                         )}
                       >
                         {p.label}

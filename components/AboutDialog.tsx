@@ -1,6 +1,7 @@
 "use client";
 
 import { Info } from "lucide-react";
+import { MarvelAtlasLogo } from "@/components/MarvelAtlasLogo";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -19,19 +20,19 @@ export function AboutDialog() {
           variant="ghost"
           size="icon"
           className="h-8 w-8 text-muted-foreground hover:text-foreground"
-          aria-label="About MCU Canvas"
+          aria-label="About Marvel Atlas"
         >
           <Info className="h-4 w-4" />
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md border-border/80 bg-card/98">
         <DialogHeader>
-          <DialogTitle className="font-display text-lg">
-            About MCU Canvas
+          <DialogTitle className="flex items-center gap-2 font-display text-lg">
+            <MarvelAtlasLogo size="sm" variant="light" />
           </DialogTitle>
           <DialogDescription className="text-xs">
-            Interactive open-canvas explorer of the Marvel Cinematic Universe
-            (Phase 1 v1) paired with a grounded AI guide.
+            Explore the Marvel Universe. Characters. Stories. Timelines —
+            paired with a spoiler-safe AI guide.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 text-xs leading-relaxed text-muted-foreground">

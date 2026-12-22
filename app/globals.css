@@ -8,7 +8,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-ui-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ui-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-display: var(--font-display-face), Georgia, serif;
+  --font-display: var(--font-display-face), "Space Grotesk", Arial, sans-serif;
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -34,15 +34,22 @@
 
 :root {
   --radius: 0.625rem;
-  /* Editorial warm paper & charcoal ink palette (inspired by adenekan.me) */
+  /* Marvel Atlas Brand Identity V2 tokens */
+  --atlas-red: #e50920;
+  --atlas-obsidian: #09090b;
+  --atlas-carbon: #191a1e;
+  --atlas-cloud: #f5f5f5;
+  --atlas-steel: #9699a1;
+
+  /* Editorial light canvas palette paired with Marvel Atlas tokens */
   --paper: #ffffff;
-  --ink: #141414;
-  --ink-soft: #3f3e3b;
+  --ink: #09090b;
+  --ink-soft: #191a1e;
   --body: #6f6e69;
-  --stone: #8a8984;
+  --stone: #9699a1;
   --line: #e6e6e6;
   --dash: #d4d4d4;
-  --note: #f3efe6;
+  --note: #f5f5f5;
 
   --background: #ffffff;
   --foreground: #141414;

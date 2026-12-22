@@ -111,7 +111,7 @@ export function ChapterDial({
             type="button"
             onClick={() => onOpenFilm(activeFilm.id)}
             title="Open chapter details"
-            className="truncate text-[12px] font-medium text-[#141414] transition-colors hover:text-[#1d84f5]"
+            className="truncate text-[12px] font-medium text-[#09090B] transition-colors hover:text-[#E50920]"
           >
             {activeFilm.label}
           </button>
@@ -180,8 +180,8 @@ export function ChapterDial({
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f7f7f7] to-transparent" />
 
         <div className="pointer-events-none absolute left-1/2 top-0 z-20 flex h-full -translate-x-1/2 flex-col items-center">
-          <div className="h-1.5 w-1.5 rounded-full bg-[#1d84f5]" />
-          <div className="h-full w-[1.5px] bg-[#1d84f5]" />
+          <div className="h-1.5 w-1.5 rounded-full bg-[#E50920]" />
+          <div className="h-full w-[1.5px] bg-[#E50920]" />
         </div>
 
         <div

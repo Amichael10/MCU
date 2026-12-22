@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadLocalGraph } from "@/lib/graph/load";
 import { EDGE_TYPE_LABELS, type GraphNode } from "@/lib/graph/types";
@@ -7,6 +8,20 @@ import {
   TitleFullPage,
   type FilmDossierData,
 } from "@/components/TitleFullPage";
+
+export async function generateMetadata(props: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await props.params;
+  const decodedId = decodeURIComponent(id);
+  const graph = loadLocalGraph();
+  const node = graph.nodes.find((n) => n.id === decodedId);
+  if (!node) return { title: "Title Not Found" };
+  return {
+    title: node.label,
+    description: node.shortDescription,
+  };
+}
 
 export default async function TitleDetailPage(props: {
   params: Promise<{ id: string }>;
